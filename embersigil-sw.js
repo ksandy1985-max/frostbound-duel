@@ -1,9 +1,10 @@
 const scope = new URL(self.registration.scope);
-const workerRelease = new URL(self.location.href).searchParams.get('release') || 'v3D-0.5.3';
+const workerRelease = new URL(self.location.href).searchParams.get('release') || 'v3D-0.5.4';
 const cachePrefix = `embersigil:${scope.pathname}:`;
 const cacheName = cachePrefix + workerRelease;
 const documentURL = new URL('embersigil-3d.html', scope);
 const assetPaths = new Set();
+const versionedModels = new Set();
 let cacheOpening;
 let pruning;
 
@@ -12,6 +13,10 @@ function addAssets(directory, names, extension) {
     const path = new URL(`public/${directory}/${name}.${extension}`, scope).pathname;
     assetPaths.add(path);
     assetPaths.add(path + '.b64');
+    if (directory === 'models') {
+      versionedModels.add(path);
+      versionedModels.add(path + '.b64');
+    }
   }
 }
 
@@ -29,7 +34,9 @@ function isDocument(url) {
 }
 
 function isAsset(url) {
-  return url.origin === scope.origin && !url.search && assetPaths.has(url.pathname);
+  return url.origin === scope.origin && assetPaths.has(url.pathname) && (
+    !url.search || (versionedModels.has(url.pathname) && url.search === `?rev=${workerRelease}`)
+  );
 }
 
 function pruneOldCaches() {
@@ -73,8 +80,12 @@ async function navigate(request) {
 
 async function loadAsset(request) {
   const cache = await openCache();
-  const stored = await readCache(cache, request.url);
-  if (stored) return { response: stored };
+  if (request.cache === 'reload') {
+    await cache?.delete(request.url).catch(() => {});
+  } else {
+    const stored = await readCache(cache, request.url);
+    if (stored) return { response: stored };
+  }
   // Reused URL names can still point to an older release in the browser's HTTP cache.
   const response = await fetch(request, { cache: 'reload' });
   return { response, saved: storeResponse(cache, request.url, response, false) };
