@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'">
 <link rel="icon" href="data:,">
-<title>雷蛇张张 · 星光恐龙棋 v4.1 · 龙爪回响候选</title>
+<title>雷蛇张张 · 星光恐龙棋 v4.2 · 兵种图鉴候选</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;padding:0;background:#1C1C1E;overflow:hidden;overscroll-behavior:none;height:100%;color-scheme:dark}
@@ -32,10 +32,156 @@ button:active{background:#caff7c13}
 #menu button.primary{background:radial-gradient(circle at 42% 16%,#ddffab,#acff41 52%,#629b1d);color:#20251e}
 #menu button:active{box-shadow:inset 0 6px 12px #12181487}
 svg{display:block;width:54%;height:54%;fill:currentColor}
+#guide,#guideOpen,#quickInfo{--green:#b5ff60;--dim:#b5bdb7;font:14px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;color:#f5f9f4;-webkit-text-size-adjust:100%}
+#guide svg,#guideOpen svg,#quickInfo svg{width:100%;height:100%;flex:none;display:block}
+#guideOpen{display:grid;place-items:center;border-radius:50%;touch-action:manipulation}
+#guideOpen>span{width:84%;height:84%;border-radius:100%;display:grid;place-items:center;background:linear-gradient(#484e4c,#272c2b 55%,#191d1e);border:2px solid #0d0f10;box-shadow:0 2px 0 #101213,0 4px 8px #000b,inset 0 1px 1px #b1b6b2,inset 0 -2px 2px #4d5350,inset 0 0 0 3px #292e2c;color:var(--green)}
+#guideOpen svg{width:62%;height:62%;filter:drop-shadow(0 1px 1px #070907)}
+#guideOpen:active>span{box-shadow:inset 0 3px 8px #111d11}
+#quickInfo{display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;padding:5px 10px;gap:2px;border-radius:15px;background:linear-gradient(155deg,#373f36,#1d2223 55%,#181b1d);border:1px solid #8bc454;box-shadow:0 2px 0 2px #0c100e,0 7px 18px #000b,inset 0 1px 0 #ceff973b;font-size:clamp(13px,3.5vmin,17px);color:#f5f9f3}
+#quickInfo>span{display:flex;align-items:center;gap:5px;justify-content:space-between}
+#quickInfo .qName{justify-content:flex-start;font-size:1.12em;font-weight:750}
+#quickInfo .qName>svg{width:1.25em;height:1.25em;margin-left:auto;color:var(--green)}
+.qStats{padding:4px 0;border-block:1px solid #ffffff16}
+.qStats b{display:flex;align-items:center;gap:3px;font-size:1.04em}
+#quickInfo .qStats svg{width:1em;height:1em;color:var(--green)}
+.qSkill{font-weight:650;line-height:1.3;color:var(--green)}
+.qSkill small{font-weight:500;color:#dde5dc;font-size:.92em}
+.rank{display:inline-flex;gap:1px;color:#ffd567}
+.rank>i{display:inline-block;width:.9em;height:.9em}
+#quickInfo.tight .qSkill{flex-direction:column;gap:2px}
+#quickInfo.slim .qName{font-size:1em;gap:2px}
+#quickInfo.speech:before{content:"";position:absolute;top:-6px;left:calc(50% - 5px);transform:rotate(45deg);width:10px;height:10px;background:#2d342f;border-top:1px solid #8bc454;border-left:1px solid #8bc454}
+#quickInfo.tight{padding:4px 7px;font-size:13px}
+#quickInfo.tight .qStats{flex-direction:row;gap:1px;justify-content:space-around}
+#quickInfo.tight .qStats b{flex-direction:column;font-size:13px;white-space:nowrap}
+#quickInfo.tight .qName{gap:3px}
+#quickInfo.slim{padding:4px}
+#quickInfo.slim .qName .rank i{width:.68em;height:.68em}
+#quickInfo.slim .qName>svg{width:1em;height:1em}
+#guide{position:fixed;inset:0;z-index:8;background:#090b0ede;display:flex;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overscroll-behavior:none;touch-action:pan-y}
+#guideCard{--in:clamp(12px,4vw,20px);--gap:clamp(9px,1.65vh,15px);border-radius:25px;border:1px solid #535b56;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:var(--gap);padding:9px var(--in) 16px;max-height:100%;width:min(100%,426px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:linear-gradient(145deg,#303534 0%,#242829 33%,#1d2022 75%);box-shadow:0 14px 50px #000a,0 0 0 3px #111414,inset 0 1px 0 #ffffff1f}
+#guideCard>header{display:flex;align-items:center;gap:9px;margin-right:-6px}
+#guideMark{color:var(--green);width:24px;height:24px}
+#guideTitle{font-size:18px;letter-spacing:.06em}
+.stripes{margin-left:auto;width:27px;height:13px;transform:skewX(-25deg);background:repeating-linear-gradient(90deg,#697367 0,#697367 5px,transparent 5px,transparent 9px)}
+#guide button{position:relative;color:inherit;display:grid;place-items:center;font:inherit}
+#guideClose{width:44px;height:44px;border-radius:50%;background:#161a1b;border:1px solid #4a4f50}
+#guideClose svg{width:24px;height:24px}
+#dossier{display:grid;min-width:0;align-content:start;gap:var(--gap);font-size:clamp(14px,3.9vw,16px)}
+#identity{position:relative;display:flex;align-items:center;overflow:hidden;border-radius:16px;border:1px solid #708f4b75;min-height:clamp(108px,16vh,140px);background:radial-gradient(ellipse 55% 115% at 20% 80%,#58793488,transparent),linear-gradient(130deg,#243124,#191e1b 75%);isolation:isolate}
+#identity:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c6f98734 .8px,transparent 1px);background-size:9px 9px;mask-image:linear-gradient(100deg,black,transparent 58%);-webkit-mask-image:linear-gradient(100deg,black,transparent 58%);z-index:-1}
+#identity:after{content:"";position:absolute;top:0;left:13%;width:21%;height:2px;background:#bcff75;box-shadow:0 0 9px #afff4a}
+#showcase{position:absolute;left:0;top:0;width:41%;height:100%;display:grid;place-items:center}
+#showcase i{position:absolute;width:75%;height:22%;bottom:8%;border-radius:100%;background:radial-gradient(ellipse,#101511 20%,#27371f 60%,#121510);border:1.5px solid var(--green);box-shadow:0 3px 0 #0c100d,0 0 13px #97ff4340,inset 0 0 7px #8ac557}
+#portrait{position:absolute;bottom:15%;width:85%;height:80%;object-fit:contain;filter:drop-shadow(0 5px 3px #04080396)}
+.headline{margin-left:42%;display:grid;gap:5px;position:relative;z-index:1}
+.headline>div:first-child{display:flex;align-items:center;gap:8px}
+#guideName{font-size:1.56em;line-height:1.25;letter-spacing:.03em}
+#guideRole{font-size:.86em;font-weight:700;color:var(--green)}
+#guideSpeed{font-size:12px;color:#d7e3d2}
+#guideRole,#guideSpeed{white-space:nowrap}
+#guide #comparePawn{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;min-width:48px;background:#c3ff7210;border:1px solid #b4ff643d;border-radius:12px;color:var(--green);font-size:12px}
+#guide #comparePawn svg{width:21px;height:21px}
+#guide #comparePawn:active{background:#b4ff6430}
+#guideSource{font-size:max(12px,.8em);color:#c2cbbf}
+#loadout{display:flex;position:absolute;bottom:4px;left:9px;gap:3px}
+#loadout img{width:24px;height:24px;object-fit:contain;background:#1b1e1f;border-radius:7px;border:1px solid #7b817a;padding:1px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #ffffff10;padding:8px 0}
+#stats>div{text-align:center;font-size:13px;line-height:1.25}
+#stats>div+div{border-left:1px solid #ffffff21}
+#stats label,#meterInfo>div,#tactic,.spellHeading{display:flex;align-items:center;gap:5px}
+#stats label{justify-content:center;font-size:13px;color:#c7d0c9;margin-bottom:4px}
+#stats i,#bolt,#tactic i{width:16px;height:16px;display:block;color:var(--green);flex:none}
+#stats b{font-size:1.5em;line-height:1.1}
+#meterInfo{font-size:clamp(12px,3.4vw,14px);color:#d6ddd6}
+#energyValue{color:#fff}
+#energyRate{margin-left:auto;color:#c0c9bf}
+#meterInfo .track{margin-top:6px;height:6px;border-radius:6px;background:#0e1213;box-shadow:0 1px 0 #ffffff10;overflow:hidden}
+#energyBar{height:100%;background:linear-gradient(90deg,#7abe30,#c1ff6e);border-radius:5px}
+#spellInfo{display:grid;gap:8px;border:1px solid #394038;border-radius:15px;background:#161a1b;padding:12px 13px}
+#spellIcon{width:26px;height:26px;color:var(--green);margin-right:2px}
+#skillName{color:var(--green);font-size:1.1em}
+.spellHeading>span{margin-left:auto;font-size:12px;color:var(--dim)}
+#effect{font-size:1em;line-height:1.55;margin:0;color:#e6ebe6}
+#effect b{color:var(--green)}
+#tactic{font-size:max(12px,.87em);color:#c0cabe}
+#tactic i{color:#c7ed95}
+#kindRack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#kindRack button{min-height:44px;min-width:44px;background:linear-gradient(#303536,#232629);box-shadow:0 2px 0 #0c1012,inset 0 1px 1px #ffffff0d;border:1px solid #484e50;border-radius:12px;align-content:center;gap:1px;padding:5px 0;color:#d3dbd5;font-size:13px;font-weight:550}
+#kindRack button[aria-pressed=true]{border-color:var(--green);background:radial-gradient(ellipse at top,#547438,#303d26 75%);color:#d2ff9b;box-shadow:0 0 10px #b2ff5025,inset 0 0 0 1px #b4ff585c}
+#kindRack img{width:100%;height:clamp(36px,5.6vh,54px);object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+.learn{font-size:12px;text-align:center;color:#b3bab7}
+.learn span{margin:0 6px}
+@media(max-height:740px){
+ #guideCard{--gap:9px;padding-block:6px 13px}
+ #identity{min-height:102px}
+ #stats{padding:6px 0}
+ #spellInfo{padding:10px;gap:5px}
+ #kindRack button{padding:4px 0}
+ #kindRack img{height:35px}
+}
+@media(max-width:390px){
+ #showcase{width:37%}
+ .headline{margin-left:38%}
+}
+@media(max-height:630px),(max-width:355px){
+ #guideCard{--gap:6px;--in:11px;padding-block:4px 10px;border-radius:18px}
+ #dossier{font-size:14px}
+ #identity{min-height:80px;border-radius:12px}
+ .headline{gap:2px;margin-left:35%}
+ #showcase{width:34%}
+ #guide #comparePawn{right:4px;min-width:44px}
+ #guideName{font-size:1.35em}
+ #stats{padding:4px 0}
+ #stats label{margin-bottom:2px;font-size:12px}
+ #stats b{font-size:17px}
+ #meterInfo{font-size:12px}
+ #spellInfo{padding:7px 9px;gap:4px;border-radius:12px}
+ #effect{line-height:1.38}
+ #spellIcon{width:20px;height:20px}
+ #kindRack{gap:5px}
+ #kindRack button{padding:2px 0;font-size:12px;border-radius:9px}
+ #kindRack img{height:29px}
+ .learn{display:none}
+}
+@media(max-height:510px) and (max-width:549px){
+ #guideCard{--gap:5px;padding-top:1px}
+ #identity{min-height:74px}
+ #kindRack img{height:24px}
+ #kindRack button{padding:0}
+ #spellInfo{padding:5px 7px}
+}
+@media(min-width:550px) and (orientation:landscape){
+ #guideCard{width:min(100%,810px);grid-template-columns:30% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;align-items:center;padding:14px}
+ #guideCard>header{grid-column:1;grid-row:1;margin:0;gap:6px}
+ #guideTitle{font-size:16px}
+ .stripes{display:none}
+ #guideClose{margin-left:auto}
+ #kindRack{grid-column:1;grid-row:2;grid-template-columns:repeat(2,1fr);align-self:stretch}
+ #kindRack img{height:clamp(31px,9vh,52px)}
+ #dossier{grid-column:2;grid-row:1/3;font-size:15px}
+ #meterInfo{font-size:13px}
+ #identity{min-height:clamp(88px,23vh,125px)}
+ #effect{line-height:1.45}
+ .learn{display:none}
+}
+@media(min-width:550px) and (orientation:landscape) and (max-height:365px){
+ #guideCard{--gap:5px;padding:5px 10px 9px;column-gap:11px}
+ #identity{min-height:72px}
+ #dossier{font-size:14px}
+ #kindRack img{height:28px}
+ #spellInfo{padding:6px 8px;gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #guideCard{animation:openGuide .18s ease-out}
+ @keyframes openGuide{from{opacity:.2;transform:translateY(7px)}}
+}
+
 </style>
 </head>
 <body>
-<main id="game" data-version="4.1" data-revision="dragon-echo" aria-label="张张星光恐龙棋">
+<main id="game" data-version="4.2" data-revision="field-guide" aria-label="张张星光恐龙棋">
 <div id="safe"></div>
 <canvas id="surface"></canvas><canvas id="shop"></canvas>
 
@@ -43,6 +189,8 @@ svg{display:block;width:54%;height:54%;fill:currentColor}
 
 <canvas id="inFlight" hidden></canvas>
 <div id="buttons">
+<button id="guideOpen" aria-label="兵种图鉴，查看属性与技能" aria-haspopup="dialog" aria-controls="guide" hidden></button>
+<button id="quickInfo" aria-live="polite" aria-haspopup="dialog" aria-controls="guide" hidden></button>
 <button id="sound" aria-label="音效" aria-pressed="false"></button><button id="home" aria-label="暂停或重新开始"></button>
 <button id="go" aria-label="自动对战"></button>
 <button id="refresh" aria-label="一颗星刷新"></button><button id="promote" aria-label="两颗星增加一个上场名额"></button>
@@ -54,6 +202,45 @@ svg{display:block;width:54%;height:54%;fill:currentColor}
 <button id="restart" aria-label="重新开始"><svg viewBox="0 0 64 64"><path d="M14 18A23 23 0 1 1 10 38 M14 6V21H29" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <button id="resume" class="primary" aria-label="继续"><svg viewBox="0 0 64 64"><path d="M14 11Q14 3 22 7L56 28Q62 32 56 36L22 57Q14 61 14 53Z"/></svg></button>
 </nav></div></div></main>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="guideTitle" hidden>
+ <section id="guideCard">
+  <header>
+   <span id="guideMark"></span><strong id="guideTitle">兵种图鉴</strong>
+   <span class="stripes" aria-hidden="true"></span>
+   <button id="guideClose" aria-label="关闭图鉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></button>
+  </header>
+  <div id="dossier" aria-live="polite" aria-atomic="true">
+   <section id="identity">
+    <div id="showcase"><i></i><img id="portrait" alt="" draggable="false"></div>
+    <div class="headline">
+     <div><strong id="guideName"></strong><span id="rankStars"></span></div>
+     <div><span id="guideRole"></span><span id="guideSpeed"></span></div>
+     <div id="guideSource"></div>
+    </div>
+    <div id="loadout"></div>
+    <button id="comparePawn" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg><span></span></button>
+   </section>
+   <div id="stats">
+    <div><label><i></i>生命</label><b id="healthVal"></b></div>
+    <div><label><i></i>攻击</label><b id="powerVal"></b></div>
+    <div><label><i></i>射程</label><span><b id="reachVal"></b> 格</span></div>
+    <div><label><i></i>护盾</label><b id="guardVal"></b></div>
+   </div>
+   <div id="meterInfo">
+    <div><i id="bolt"></i>初始能量 <b id="energyValue"></b><span id="energyRate"></span></div>
+    <div class="track"><div id="energyBar"></div></div>
+   </div>
+   <section id="spellInfo">
+    <div class="spellHeading"><i id="spellIcon"></i><strong id="skillName"></strong><span>满 100 能量自动释放</span></div>
+    <p id="effect"></p>
+    <div id="tactic"><i></i><span></span></div>
+   </section>
+  </div>
+  <nav id="kindRack" aria-label="选择兵种"></nav>
+  <div class="learn">轻点己方棋子看速览<span>·</span>长按商店棋子只看不买</div>
+ </section>
+</div>
+
 <script>
 (()=>{'use strict';
 // Project the playing surface once, with the near row a little wider.
@@ -1339,6 +1526,7 @@ function hitAreas(){
  t.cards.forEach((p,i)=>appButton('buy'+i,p));
  appButton('go',t.go);appButton('refresh',t.refresh);appButton('promote',t.promote);
  appButton('sound',ui.audio,ui.audio.d*1.15,ui.audio.d*1.15);appButton('home',ui.home,ui.home.d*1.15,ui.home.d*1.15);
+ placeGuideControls();
  ui.aid.forEach((p,i)=>appButton('aid'+i,p,p.d,p.d));
  root.dataset.layout=JSON.stringify({tiles:ui.tiles,bench:ui.bench,items:ui.items,heads:ui.heads});
 }
@@ -1389,7 +1577,7 @@ function placeUI(){
   const end=y+topBand-.56*size-max(0,(topBand-1.34*hd-44)*.54);
   ui.bonds=[0,1,2].map(i=>({x:mid-.375*rim,y:end-(2-i)*span,d:size}));
   ui.items=[0,1,2].map(i=>({x:mid+.363*rim,y:end-(2-i)*span,d:size*.94}));
-  ui.progress={x:mid,y:y+rim*.043,w:rim*.485};
+  ui.progress={x:mid-min(24,rim*.06),y:y+rim*.043,w:rim*.46};
   ui.audio={x:mid-rim*.413,y:y+max(23,dial*.60),d:dial*.885};
   ui.home={x:mid+rim*.413,y:ui.audio.y,d:dial*.885};
  }
@@ -1763,9 +1951,10 @@ function showPhase(name){
 }
 function updatePanel(){
  const ready=mode==='prep',t=ui.slots;
+ $('#guideOpen').hidden=!ready&&mode!=='fight';syncInfo();
  ['go','refresh','promote','buy0','buy1','buy2','buy3','buy4'].forEach(id=>$('#'+id).hidden=!ready);
  dgame.shop.forEach((k,i)=>{
-   const e=$('#buy'+i);e.setAttribute('aria-label',k===null?'已购':toyNames[k]+' '+Market.cost[k]+'颗星')
+   const e=$('#buy'+i);e.setAttribute('aria-label',k===null?'已购':toyNames[k]+' '+Market.cost[k]+'颗星，长按查看技能')
  });
  for(let i=0;i<3;i++)$('#aid'+i).hidden=mode!=='fight';
  if(mode==='fight')paintSupport(true);
@@ -1963,6 +2152,7 @@ function paintHookLock(h){
  C.restore()
 }
 function prepFrame(){
+ syncInfo();
  if(openingUntil>now)movePanel(1-back(now,openingUntil-340,openingUntil,.9));else movePanel(0);
  if(mode==='launch')movePanel(at(now-entered,0,305));
  const figures=opponents.map(p=>toy(p,position(p)));
@@ -3185,6 +3375,223 @@ function celebrate(){
  }
 }
 
+// Same order as toyNames. Damage here is for a normal cast before overtime
+// or shields. Values are rounded per hit, as in Duel.strike.
+const guideSkills=[
+ ['前排控制','三爪震吼','站前排中央，震晕聚在一起的敌人',
+  d=>`对目标造成 ${d(2.2)} 点伤害，周围八格的敌人各受 ${d(1.64)} 点伤害。命中的敌人眩晕约 0.8 秒。`],
+ ['后排爆发','陨星落点','放在后排，瞄准扎堆的敌人',
+  d=>`轰击敌人最密集的地方。中心敌人受到 ${d(2.6)} 点伤害，周围八格的敌人各受 ${d(1.56)} 点伤害。`],
+ ['后排群攻','满天花火','躲在蛋壳龙身后，远程打击全场',
+  d=>`花火分散，打中全场敌人。目标受到 ${d(1.85)} 点伤害，其余敌人各受 ${d(1.4)} 点伤害。`],
+ ['后排充能','星光接力','站在后排，帮队友更快放出技能',
+  d=>`流星击中目标，造成 ${d(3.2)} 点伤害。星光飞回我方，除自己外的队友各恢复 20 点能量。`],
+ ['群体治疗','回潮泡泡','站在前排身后，为受伤的伙伴回血',
+  d=>`目标受到 ${d(1.9)} 点伤害，上下左右相邻的敌人各受 ${d(1.4)} 点伤害。我方受伤棋子各恢复 ${d(1.3)} 点生命。`],
+ ['前排守护','啪嗒合甲','和霸王龙并排站，让护盾保护两人',
+  d=>`用蛋壳撞击目标，造成 ${d(2.1)} 点伤害。我方当前最前排的每个棋子获得 ${d(2.2)} 点护盾。`],
+ ['远程牵引','回旋钩','靠近霸王龙站，把远处的敌人钓过来',
+  d=>`钩住最远的敌人，造成 ${d(2.58)} 点伤害并眩晕约 1.6 秒。附近有空位时，将它拉近。`],
+ ['全队加速','疾行轨道','对准排成一列的敌人，站在前排身后',
+  d=>`目标受到 ${d(2.35)} 点伤害，同列其他敌人各受 ${d(1.93)} 点伤害。全队攻击加速约 3.4 秒。`]
+];
+function guideFacts(kind,pawn=null){
+ // Resolve the exact piece, even if several copies of one kind are held.
+ const matches=p=>p&&p.id===pawn?.id&&p.kind===kind;
+ const field=dgame.team.find(matches),reserve=dgame.bench.find(matches);
+ const unit=field
+  ?Duel.start(dgame.level,dgame.team,Market.bonds(dgame),dgame.retries).units.find(matches)
+  :Duel.start(dgame.level,[reserve||{kind,id:0,x:0,y:2,rank:1,gear:[]}]).units[0];
+ const {rank,hp,power,reach,energy,charge,shield,interval,gear}=unit;
+ const [role,skill,tip,describe]=guideSkills[kind];
+ return {kind,name:toyNames[kind],rank,source:field?'上阵':reserve?'备战':'基础',role,
+  hp,power,reach,energy,charge,shield,interval:interval*HOP,skill,
+  effect:describe(mult=>Math.round(power*mult)),tip,gear};
+}
+
+// All detail views are snapshots. Keep play, spending and inspection separate.
+const guidePanel=$('#guide'),infoCard=$('#quickInfo'),bookButton=$('#guideOpen');
+const guideArt={
+ book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14M6 9h2m-2 4h2m8-4h2m-2 4h2',
+ heart:'M12 21C10 19 2 14 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 14 14 19 12 21Z',
+ power:'M4 21l4-5M4 13l7 7M7 15L17 4l4-1-1 5L10 18M3 20l1 1',
+ reach:'M12 2v5m0 10v5M2 12h5m10 0h5M12 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16M11.5 12h1',
+ guard:'M12 2L3.5 5v5C4 16 8 20 12 22c5-2 8-6 8.5-12V5ZM12 6v11',
+ bolt:'M13 2L4 14h7l-1 8 10-13h-8Z',
+ tactic:'M9 21h6M9 17c0-3-4-3-4-8a7 7 0 0 1 14 0c0 5-4 5-4 8Zm1-8 2 2 2-2m-2 2v5',
+ more:'M5 6h6M5 6v13h13v-6M13 3h8v8M21 3L11 13',
+ star:'M12 2l3.2 6.6 7.2 1-5.2 5.1 1.3 7.1L12 18.4l-6.5 3.4 1.3-7.1-5.2-5.1 7.2-1Z',
+ s0:'M2 17Q4 7 10 4L2 17Zm5 3Q10 8 17 3L7 20Zm7 0Q15 12 22 7L14 20Z',
+ s1:'M17 2L9 8m13-2-7 6M8 9a6 6 0 1 0 7 7M9 14a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm9 1 3-3',
+ s2:'M12 2v5m0 9v6M2 12h5m10 0h5M5 5l3 3m11-3-3 3M5 19l3-3m11 3-3-3M12 10l2 2-2 2-2-2Z',
+ s3:'M14 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM4 19l4-4m0 7 2-2M2 15l2-2',
+ s4:'M9 4a7 7 0 1 0 0 14A7 7 0 0 0 9 4M6 11h6m-3-3v6M19 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-2 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
+ s5:'M12 2L3 6v4c0 7 7 11 9 12 2-1 9-5 9-12V6ZM7.5 11l3 3 6-6',
+ s6:'M12 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M12 7v10a4.5 4.5 0 0 0 9 0v-5l-4 3M3 8v3m-2-1h4',
+ s7:'M2 9h5m-6 4h5m-3 4h4m2-12 6 7-6 7m7-14 6 7-6 7'
+};
+function guideIcon(id){
+ const fill=['star','bolt','heart'].includes(id)?'currentColor':'none';
+ return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+guideArt[id]+'" fill="'+fill+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+}
+const rankIcons=n=>'<span class="rank" aria-label="'+n+'星">'+('<i>'+guideIcon('star')+'</i>').repeat(n)+'</span>';
+const quickSkills=['范围眩晕','轰击密集区','攻击全场','队友充能','全队回血','前排加盾','钩回远敌','全队加速'];
+let quickId=null,guidePawn=null,returnButton=null,press=null,swallowClick=false,guideKind=0,alternate=null;
+bookButton.innerHTML='<span>'+guideIcon('book')+'</span>';
+$('#guideMark').innerHTML=guideIcon('book');
+$('#bolt').innerHTML=guideIcon('bolt');
+$('#tactic i').innerHTML=guideIcon('tactic');
+document.querySelectorAll('#stats i').forEach((el,i)=>el.innerHTML=guideIcon(['heart','power','reach','guard'][i]));
+function placeGuideControls(){
+ const {wide,audio,home,hero}=ui,w=max(44,audio.d*1.15);
+ const left=wide?audio:home;
+ appButton('guideOpen',{x:left.x-w-3,y:left.y},w,w);
+ // Leave the playable rows, equipment and reserve slots unobstructed.
+ const end=box.y-max(S*42,12),room=ui.items[0].x-ui.bonds[0].x;
+ const edge=$('#safe').getBoundingClientRect().left+5;
+ const right=ui.items[2].x-max(24,ui.items[2].d*.7);
+ const width=wide?min(234,right-edge):min(300,.72*room);
+ const height=wide?min(159,H*.48):max(78,width*.46);
+ const top=wide?hero.y-hero.d*.4-height/2:min(end-height-6,hero.y-hero.d*.394);
+ infoCard.classList.toggle('tight',wide&&width<180);
+ infoCard.classList.toggle('slim',wide&&width<130);
+ infoCard.classList.toggle('speech',!wide);
+ place(infoCard,wide?right-width:hero.x-width/2,top,width,height)
+}
+function syncInfo(){
+ const id=mode==='prep'&&!drag&&!join&&selected?.id||null;
+ if(id===quickId)return;
+ quickId=id;infoCard.hidden=!id;
+ if(!id)return;
+ const pawn=findToy(id);
+ if(!pawn){infoCard.hidden=true;return}
+ const v=guideFacts(pawn.kind,pawn);
+ const stat=(key,val)=>'<b>'+guideIcon(key)+val+'</b>';
+ infoCard.innerHTML='<span class="qName">'+v.name+rankIcons(v.rank)+guideIcon('more')+'</span>'+
+  '<span class="qStats">'+stat('heart',v.hp)+stat('power',v.power)+stat('reach',v.reach+'格')+'</span>'+
+  '<span class="qSkill">'+v.skill+'<small>'+quickSkills[v.kind]+'</small></span>';
+ infoCard.setAttribute('aria-label',v.name+' '+v.rank+'星，生命'+v.hp+'，攻击'+v.power+'，射程'+v.reach+'格，'+v.skill+'，'+quickSkills[v.kind]+'，查看详情')
+}
+function fillRack(){
+ if($('#kindRack').childElementCount)return;
+ for(const [k,name] of toyNames.entries()){
+  const btn=document.createElement('button'),im=tileset[k].cloneNode(false);
+  btn.id='kind'+k;im.alt='';im.draggable=false;
+  btn.append(im,document.createTextNode(name));
+  btn.onclick=()=>selectPage(k);
+  $('#kindRack').append(btn)
+ }
+}
+function selectPage(k,view=guidePawn){
+ const v=guideFacts(k,view);guideKind=k;
+ $('#portrait').src=tileset[k].src;
+ $('#guideName').textContent=v.name;$('#rankStars').innerHTML=rankIcons(v.rank);
+ $('#guideRole').textContent=v.role;
+ $('#guideSpeed').textContent=' · '+(v.interval/1000)+' 秒/击';
+ $('#guideSource').textContent=v.source==='上阵'?'上阵 · 含开局加成':v.source==='备战'?'备战 · 不含阵容加成':'一星基础属性';
+ // Always return to the inspected copy if more than one of this kind is held.
+ const owned=guidePawn?.kind===k?guidePawn:allPieces().find(p=>p.kind===k);
+ const compare=$('#comparePawn');
+ compare.hidden=!owned;
+ alternate=v.source==='基础'?owned:null;
+ $('#comparePawn span').textContent=alternate?(alternate.y>=2?'看上阵':'看备战'):'看基础';
+ compare.onclick=()=>selectPage(k,alternate);
+ $('#loadout').replaceChildren(...v.gear.map(i=>{
+  const im=gearIcons[i].cloneNode(false);im.alt=['护盾','加速','充能'][i];return im
+ }));
+ for(const [id,val] of Object.entries({health:v.hp,power:v.power,reach:v.reach,guard:v.shield}))$('#'+id+'Val').textContent=val;
+ $('#energyValue').textContent=v.energy+' / 100';
+ $('#energyRate').textContent='普攻 +'+v.charge+'　受击 +10';
+ $('#energyBar').style.width=v.energy+'%';
+ $('#spellIcon').innerHTML=guideIcon('s'+k);
+ $('#skillName').textContent=v.skill;
+ $('#effect').innerHTML=v.effect.replace(/\d+(?:\.\d+)?/g,'<b>$&</b>');
+ $('#tactic span').textContent=v.tip;
+ toyNames.forEach((_,i)=>$('#kind'+i).setAttribute('aria-pressed',String(i===k)))
+}
+function showGuide(kind,pawn=null,trigger=bookButton){
+ if(paused||!['prep','fight'].includes(mode)||!dgame)return;
+ cancelInspection();
+ guidePawn=pawn;returnButton=trigger;
+ paused=true;previousTime=null;drag=null;
+ fillRack();selectPage(kind);
+ guidePanel.hidden=false;root.inert=true;
+ $('#guideCard').scrollTop=0;
+ $('#guideClose').focus({preventScroll:true})
+}
+function closeGuide(){
+ if(guidePanel.hidden)return;
+ guidePanel.hidden=true;root.inert=false;
+ guidePawn=null;paused=false;previousTime=null;
+ (returnButton?.hidden?bookButton:returnButton)?.focus({preventScroll:true})
+}
+bookButton.onclick=()=>{
+ if(drag)return;
+ const p=selected?.id&&findToy(selected.id);
+ showGuide(p?.kind??0,p||null)
+};
+infoCard.onclick=()=>{
+ const p=selected?.id&&findToy(selected.id);if(p)showGuide(p.kind,p,infoCard)
+};
+$('#guideClose').onclick=closeGuide;
+guidePanel.addEventListener('click',e=>{if(e.target===guidePanel)closeGuide()});
+guidePanel.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeGuide()}
+ else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();
+  const offset={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];
+  selectPage((8+guideKind+offset)%8);$('#kind'+guideKind).focus()
+ }else if(e.key==='Tab'){
+  if(e.shiftKey&&e.target===$('#guideClose')){e.preventDefault();$('#kind7').focus()}
+  else if(!e.shiftKey&&e.target===$('#kind7')){e.preventDefault();$('#guideClose').focus()}
+ }
+});
+// The gesture that opened a page must never also buy a toy or activate
+// a control underneath the finger when the browser synthesizes its click.
+function cancelInspection(){
+ if(press)clearTimeout(press.timer);
+ press=null
+}
+function inspectAfterHold(e,kind,pawn=null){
+ cancelInspection();
+ const point=pointer(e),id=e.pointerId,target=e.currentTarget;
+ const timer=setTimeout(()=>{
+  if(paused||mode!=='prep'||join||document.hidden||!press)return;
+  if(pawn&&(!drag||drag.moved||drag.pointer!==id))return;
+  if(!pawn&&drag)return;
+  swallowClick=true;drag=selected=null;syncInfo();
+  showGuide(kind,pawn,pawn?bookButton:target)
+ },410);
+ press={point,id,timer,shop:!pawn}
+}
+document.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary){cancelInspection();return}
+ swallowClick=false;cancelInspection()
+},true);
+document.addEventListener('click',e=>{
+ if(swallowClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();swallowClick=false}
+},true);
+document.addEventListener('pointermove',e=>{
+ if(press?.id!==e.pointerId||dist(pointer(e),press.point)<=(press.shop?12:5))return;
+ // A finger sliding off an offer is neither an inspection nor a purchase.
+ if(press.shop)swallowClick=true;
+ cancelInspection()
+},true);
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+ document.addEventListener(type,e=>{if(press?.id===e.pointerId)cancelInspection()},true)
+}
+for(const type of ['blur','resize','pagehide'])window.addEventListener(type,cancelInspection);
+document.addEventListener('visibilitychange',cancelInspection);
+root.addEventListener('contextmenu',e=>{if(mode==='prep')e.preventDefault()});
+for(let i=0;i<5;i++){
+ const b=$('#buy'+i);
+ b.addEventListener('pointerdown',e=>{
+  if(e.button===0&&e.isPrimary&&mode==='prep'&&!paused&&!join&&!drag&&dgame?.shop[i]!=null){
+   inspectAfterHold(e,dgame.shop[i])
+  }
+ })
+}
+
 let paused=false,previousTime=null,resizePending=false;
 function nearestPoint(list,point){
  let n=0,best=Infinity;
@@ -3243,16 +3650,18 @@ root.addEventListener('pointerdown',e=>{
  }
  if(mode!=='prep'||join)return;
  const gear=nearestPoint(ui.items,pt),onGear=gear.distance<=max(21,gear.pt.d*.62);
- let src;
+ let src,prior;
  if(onGear&&dgame.stock[gear.index]>0)src={gear:gear.index};
  else if(selected&&(!onGear)){
-  const prior=selected;selected=null;
-  if(drop(prior,pt)){e.preventDefault();return}
-  if(prior.id===targetAt(pt)?.id)return
+  prior=selected;selected=null;
+  // Commit a second tap on an occupied square only on release. A hold
+  // there is inspection, even if a different toy or an item was selected.
+  if(!targetAt(pt)&&drop(prior,pt)){e.preventDefault();return}
  }
  if(!src){const p=targetAt(pt);if(p)src={id:p.id}}
  selected=null;if(!src)return;
- drag={...src,pt,origin:pt,pointer:e.pointerId,moved:false,tilt:0};
+ drag={...src,pt,origin:pt,pointer:e.pointerId,moved:false,tilt:0,prior};
+ if(src.id){const u=findToy(src.id);inspectAfterHold(e,u.kind,u)}
  if(src.id)flights=flights.filter(f=>f.id!==src.id);
  try{root.setPointerCapture(e.pointerId)}catch{}
  e.preventDefault()
@@ -3269,6 +3678,9 @@ root.addEventListener('pointerup',e=>{
  const src=drag,p=pointer(e);drag=null;selected=null;
  if(src.moved||dist(src.origin,p)>6){
   if(!drop(src,p)&&src.id)flights.push({id:src.id,from:p,start:now,duration:227})
+ }else if(src.prior){
+  const previous=src.prior;delete src.prior;
+  if(!drop(previous,src.origin)&&previous.id!==src.id){selected=src;tone('hop')}
  }else{selected=src;tone('hop')}
  e.preventDefault();
 });
